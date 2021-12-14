@@ -4,6 +4,7 @@ Voici comment utiliser l'API Dabba pour réaliser des opérations.
 
 ## Notes préamables 
 
+- Doc technique et test sur https://api.dabba-consigne.fr/api/docs
 - Pour commencer il vous faut des identifiants, un CLIENT_ID et CLIENT_SECRET, qui sont générée dans l'admin php.
 - Sans se connecter avec un user (Oauth), seul la liste des restaurants est accessible.
 - Actuellement Dabba n'utilise qu'un seul type de contenant, mais cette API permet d'en prendre en charge plusieurs.
