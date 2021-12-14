@@ -10,17 +10,24 @@ Voici comment utiliser l'API Dabba pour réaliser des opérations.
 
 ## Créer un utilisateur
 faire un **POST** sur _/api/users_
+
 avec  
+```
     {
         "email": "string",
         "password": "string",
         ...
     }
+```
 Ensuite l'utilisateur **doit** valider son nouveau compte en cliquant sur un lien reçu par e-mail.
 
 ## Se connecter en Oauth / Obtenir un token 
 faire un **POST** sur _/api/accessToken_ 
-Avec le Header Content-Type : application/x-www-form-urlencoded
+
+Avec le Header
+```
+   Content-Type : application/x-www-form-urlencoded
+```
 et le formulaire :
 ``` 
     grant-type : password
@@ -30,13 +37,13 @@ et le formulaire :
     username : user%40email.fr
     password : *********
 ```
-ce qui retourne un access_token valable 1h (3600 secondes) ainsi qu'un refresh_token valable 1 mois.
+ce qui retourne un **access_token** valable **1h** (3600 secondes) ainsi qu'un **refresh_token** valable **1 mois**.
 
 ## Obtenir les données utilisateur
 faire un GET (authentifié) sur /api/users/current
-- **wallet** correspond au montant de sa cagnotte.
-- **containers** la liste des ses contenants actuels
-- **paymentTokens** la liste des cartes bancaires enregistrées pour payer la cagnottes
+- l'attribut **wallet** correspond au montant de sa cagnotte.
+- l'attribut **containers** la liste des ses contenants actuels
+- l'attribut **paymentTokens** la liste des cartes bancaires enregistrées pour payer la cagnottes
 
 ## Faire un échange, un retour ou un retrait
 faire un **POST** (authentifié) sur _/api/trades_
@@ -53,9 +60,10 @@ avec
     "code_from_qr": "string"
     }
 ```
-- Type peut être : "DEPOSIT" ou "WITHDRAW". un échange correspond au dépot/retrait d'une même quantité.
-- code_from_qr correspond à un code restaurant unique et secret qu'il faudra connaitre (probablement appel API spécifique avec un user dédié)
-Cette appel retournera une erreur si l'opération est impossible (manque de stock, manque de cagnotte, etc...)
+- _type_ peut être : "DEPOSIT" ou "WITHDRAW". (NB:  un échange correspond au dépôt/retrait d'une même quantité.)
+- _code_from_qr_ correspond à un code restaurant unique et secret qu'il faudra connaitre (probablement via appel API spécifique avec un user dédié, à définir)
+
+Ce POST retournera une erreur si l'opération est impossible (manque de stock, manque de cagnotte, etc...)
 
 ## Créditer sa cagnotte 
 faire un **POST** (authentifié) sur _/api/orders_ avec le montant à créditer
