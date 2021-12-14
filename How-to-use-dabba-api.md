@@ -5,56 +5,56 @@ Voici comment utiliser l'API Dabba pour réaliser des opérations.
 ## Notes préamables 
 
 - Pour commencer il vous faut des identifiants, un CLIENT_ID et CLIENT_SECRET, qui sont générée dans l'admin php.
-- Sans se connecter avec un user, seul la liste des restaurants est accessible.
+- Sans se connecter avec un user (Oauth), seul la liste des restaurants est accessible.
 - Actuellement Dabba n'utilise qu'un seul type de contenant, mais cette API permet d'en prendre en charge plusieurs.
 
 ## Créer un utilisateur : 
 faire un **POST** sur _/api/users_
 avec  
-`{`
-  `"email": "string",`
-  `"password": "string",`
-  `...`
-`}`
+    {
+        "email": "string",
+        "password": "string",
+        ...
+    }
 Ensuite l'utilisateur doit valider son nouveau compte en cliquant sur un lien reçu par e-mail.
 
 ## Se connecter en Oauth / Obtenir un token 
 faire un **POST** sur _/api/accessToken_ 
 Avec le Header Content-Type : application/x-www-form-urlencoded
 et le formulaire : 
-grant-type : password
-scope : *
-client_id : CLIENT_ID
-client_secret : CLIENT_SECRET
-username : user%40email.fr
-password : *********
+    grant-type : password
+    scope : *
+    client_id : CLIENT_ID
+    client_secret : CLIENT_SECRET
+    username : user%40email.fr
+    password : *********
 
 ce qui retourne un access_token valable 1h (3600 secondes) ainsi qu'un refresh_token valable 1 mois.
 
 ## Obtenir les données utilisateur
 faire un GET (authentifié) sur /api/users/current
-- *wallet* correspond au montant de sa cagnotte.
-- *containers* la liste des ses contenants actuels
-- *paymentTokens* la liste des cartes bancaires enregistrées pour payer la cagnottes
+- **wallet** correspond au montant de sa cagnotte.
+- **containers** la liste des ses contenants actuels
+- **paymentTokens** la liste des cartes bancaires enregistrées pour payer la cagnottes
 
-4. Faire un échange, un retour ou un retrait
-faire un POST (authentifié) sur /api/trades
+## Faire un échange, un retour ou un retrait
+faire un **POST** (authentifié) sur _/api/trades_
 avec
-{
-  "items": [
     {
-      "type": "DEPOSIT",
-      "container_id": 1,
-      "quantity": 3
+        "items": [
+            {
+            "type": "DEPOSIT",
+            "container_id": 1,
+            "quantity": 3
+            }
+        ],
+    "code_from_qr": "string"
     }
-  ],
-  "code_from_qr": "string"
-}
 - Type peut être : "DEPOSIT" ou "WITHDRAW". un échange correspond au dépot/retrait d'une même quantité.
 - code_from_qr correspond à un code restaurant unique et secret qu'il faudra connaitre (probablement appel API spécifique avec un user dédié)
 Cette appel retournera une erreur si l'opération est impossible (manque de stock, manque de cagnotte, etc...)
 
-5. Créditer sa cagnotte 
+## Créditer sa cagnotte 
 faire un POST (authentifié) sur /api/orders avec le montant à créditer
 {
   "amount": 16
