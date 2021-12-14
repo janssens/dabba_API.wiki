@@ -1,7 +1,6 @@
-# How to use dabba api
+# Tuto
 
 Voici comment utiliser l'API Dabba pour réaliser des opérations.
-
 
 ## Notes préamables 
 
@@ -9,18 +8,18 @@ Voici comment utiliser l'API Dabba pour réaliser des opérations.
 - Sans se connecter avec un user, seul la liste des restaurants est accessible.
 - Actuellement Dabba n'utilise qu'un seul type de contenant, mais cette API permet d'en prendre en charge plusieurs.
 
-0. Créer un utilisateur : 
-faire un POST sur /api/users
+## Créer un utilisateur : 
+faire un **POST** sur _/api/users_
 avec  
-{
-  "email": "string",
-  "password": "string",
-  ...
-}
+`{`
+  `"email": "string",`
+  `"password": "string",`
+  `...`
+`}`
 Ensuite l'utilisateur doit valider son nouveau compte en cliquant sur un lien reçu par e-mail.
 
-1. Se connecter en Oauth : 
-faire un POST sur /api/accessToken 
+## Se connecter en Oauth / Obtenir un token 
+faire un **POST** sur _/api/accessToken_ 
 Avec le Header Content-Type : application/x-www-form-urlencoded
 et le formulaire : 
 grant-type : password
@@ -32,7 +31,7 @@ password : *********
 
 ce qui retourne un access_token valable 1h (3600 secondes) ainsi qu'un refresh_token valable 1 mois.
 
-3. Obtenir les données utilisateur
+## Obtenir les données utilisateur
 faire un GET (authentifié) sur /api/users/current
 - *wallet* correspond au montant de sa cagnotte.
 - *containers* la liste des ses contenants actuels
