@@ -104,6 +104,6 @@ faire un **POST** (authentifié) sur _/api/orders/{id}/pay_
 avec le token à utiliser
 ```JSON
 {
-  "token_id": "TO_BE_DEFINED_123456789abcdefghi"
+  "token_id": "123456789azertyuiopmlkjhgfdsqwxcvbn"
 }
 ```
