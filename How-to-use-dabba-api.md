@@ -96,9 +96,11 @@ faire un **POST** (authentifié) sur _/api/orders_ avec le montant à créditer
 }
 ```
 ceci renvoi une commande (order).
+
 a. sans avoir de carte de crédit enregistrée dans le compte
 -> un lien pour la payer se trouve dans l'attribut pay_url
 Une fois le paiement fait, la cagnotte sera créditée automatiquement
+
 b. avec un carte pre-enregistrée
 faire un **POST** (authentifié) sur _/api/orders/{id}/pay_
 avec le token à utiliser
