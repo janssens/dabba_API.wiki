@@ -12,7 +12,7 @@ Voici comment utiliser l'API Dabba pour réaliser des opérations.
 faire un **POST** sur _/api/users_
 
 avec  
-```
+```JSON
     {
         "email": "string",
         "password": "string",
@@ -40,7 +40,7 @@ et le formulaire :
 ce qui retourne un **access_token** valable **1h** (3600 secondes) ainsi qu'un **refresh_token** valable **1 mois**.
 
 ## Obtenir les données utilisateur
-faire un GET (authentifié) sur /api/users/current
+faire un **GET** (authentifié) sur _/api/users/current_
 - l'attribut **wallet** correspond au montant de sa cagnotte.
 - l'attribut **containers** la liste des ses contenants actuels
 - l'attribut **paymentTokens** la liste des cartes bancaires enregistrées pour payer la cagnottes
@@ -60,10 +60,10 @@ avec
     "code_from_qr": "string"
     }
 ```
-- _type_ peut être : "DEPOSIT" ou "WITHDRAW". (NB:  un échange correspond au dépôt/retrait d'une même quantité.)
+- _type_ peut être : "DEPOSIT" ou "WITHDRAW". (NB:  un échange correspond au dépôt et au retrait d'une même quantité = 2 items.)
 - _code_from_qr_ correspond à un code restaurant unique et secret qu'il faudra connaitre (probablement via appel API spécifique avec un user dédié, à définir)
 
-Ce POST retournera une erreur si l'opération est impossible (manque de stock, manque de cagnotte, etc...)
+Ce POST retournera une **erreur** si l'opération est impossible (manque de stock, manque de cagnotte, etc...)
 
 ## Créditer sa cagnotte 
 faire un **POST** (authentifié) sur _/api/orders_ avec le montant à créditer
@@ -74,12 +74,12 @@ faire un **POST** (authentifié) sur _/api/orders_ avec le montant à créditer
 ```
 ceci renvoi une commande (order).
 a. sans avoir de carte de crédit enregistrée dans le compte
--> un lien pour payer se trouve dans l'attribut pay_url
+-> un lien pour la payer se trouve dans l'attribut pay_url
 Une fois le paiement fait, la cagnotte sera créditée automatiquement
 b. avec un carte pre-enregistrée
 faire un **POST** (authentifié) sur _/api/orders/{id}/pay_
 avec le token à utiliser
-```
+```JSON
 {
   "token_id": "TO_BE_DEFINED_123456789abcdefghi"
 }
