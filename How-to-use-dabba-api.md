@@ -16,7 +16,7 @@ avec
     {
         "email": "string",
         "password": "string",
-        ...
+        "...":"..."
     }
 ```
 Ensuite l'utilisateur **doit** valider son nouveau compte en cliquant sur un lien reçu par e-mail.
