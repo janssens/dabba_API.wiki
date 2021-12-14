@@ -4,9 +4,9 @@ Voici comment utiliser l'API Dabba pour réaliser des opérations.
 
 ## Notes préamables 
 
-- Doc technique et test sur https://api.dabba-consigne.fr/api/docs
-- Pour commencer il vous faut des identifiants, un CLIENT_ID et CLIENT_SECRET, qui sont générée dans l'admin php.
+- Doc technique et tests possibles sur /api/docs
 - Sans se connecter avec un user (Oauth), seul la liste des restaurants est accessible.
+- Pour commencer il vous faut des identifiants, un CLIENT_ID et CLIENT_SECRET, qui sont générée dans l'admin php.
 - Actuellement Dabba n'utilise qu'un seul type de contenant, mais cette API permet d'en prendre en charge plusieurs.
 
 ## Créer un utilisateur
@@ -22,7 +22,7 @@ avec
 ```
 Ensuite l'utilisateur **doit** valider son nouveau compte en cliquant sur un lien reçu par e-mail.
 
-## Se connecter en Oauth / Obtenir un token 
+## Se connecter en Oauth / Obtenir un **access_token** 
 faire un **POST** sur _/api/accessToken_ 
 
 Avec le Header
@@ -40,7 +40,7 @@ et le formulaire :
 ```
 ce qui retourne un **access_token** valable **1h** (3600 secondes) ainsi qu'un **refresh_token** valable **1 mois**.
 
-## Obtenir les données utilisateur
+## Obtenir les données utilisateur courrant
 faire un **GET** (authentifié) sur _/api/users/current_
 - l'attribut **wallet** correspond au montant de sa cagnotte.
 - l'attribut **containers** la liste des ses contenants actuels
