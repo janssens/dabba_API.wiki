@@ -1,9 +1,9 @@
-#How to use dabba api
+# How to use dabba api
 
 Voici comment utiliser l'API Dabba pour réaliser des opérations.
 
 
-##Notes préamables 
+## Notes préamables 
 
 - Pour commencer il vous faut des identifiants, un CLIENT_ID et CLIENT_SECRET, qui sont générée dans l'admin php.
 - Sans se connecter avec un user, seul la liste des restaurants est accessible.
