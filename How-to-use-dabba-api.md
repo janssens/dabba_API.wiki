@@ -2,7 +2,7 @@
 
 Voici comment utiliser l'API Dabba pour réaliser des opérations.
 
-## Notes préamables 
+## Notes préalables 
 
 - Doc technique et tests possibles sur /api/docs
 - Sans se connecter avec un user (Oauth), seul la liste des restaurants est accessible.
@@ -100,12 +100,14 @@ ceci renvoi une commande (order).
 ### A) sans avoir de carte de crédit enregistrée dans le compte
 
 -> un lien pour la payer se trouve dans l'attribut pay_url
+
 Une fois le paiement fait, la cagnotte sera créditée automatiquement
 
 ### B) avec un carte pre-enregistrée
 
 faire un **POST** (authentifié) sur _/api/orders/{id}/pay_
-avec le token à utiliser
+
+avec le paymentToken à utiliser
 ```JSON
 {
   "token_id": "123456789azertyuiopmlkjhgfdsqwxcvbn"
