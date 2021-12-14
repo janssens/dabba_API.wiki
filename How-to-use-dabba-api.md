@@ -42,8 +42,30 @@ ce qui retourne un **access_token** valable **1h** (3600 secondes) ainsi qu'un *
 
 ## Obtenir les données utilisateur courrant
 faire un **GET** (authentifié) sur _/api/users/current_
+```JSON
+{
+  "id": 1,
+  "email": "email@exemple.fr",
+  "firstname": "Gaëtan ",
+  "lastname": "janssens",
+  "wallet": 16,
+  "containers": {
+    "1": 1
+  }
+  "paymentTokens": [
+    {
+      "uuid": "123456789azertyuiopmlkjhgfdsqwxcvbn",
+      "pan": "497010XXXXXX0014",
+      "expiryMonth": 11,
+      "expiryYear": 2021,
+      "brand": "CB"
+    },
+  ],
+  "...","...",
+}
+```
 - l'attribut **wallet** correspond au montant de sa cagnotte.
-- l'attribut **containers** la liste des ses contenants actuels
+- l'attribut **containers** la liste des ses contenants actuels (id : quantité)
 - l'attribut **paymentTokens** la liste des cartes bancaires enregistrées pour payer la cagnottes
 
 ## Faire un échange, un retour ou un retrait
