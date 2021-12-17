@@ -64,9 +64,23 @@ faire un **GET** (authentifié) sur _/api/users/current_
   "...","...",
 }
 ```
-- l'attribut **wallet** correspond au montant de sa cagnotte.
+- l'attribut **wallet** correspond au montant de sa cagnotte en euro.
 - l'attribut **containers** la liste des ses contenants actuels (id : quantité)
 - l'attribut **paymentTokens** la liste des cartes bancaires enregistrées pour payer la cagnottes
+
+## Obtenir la liste des contenants et leur prix
+NB: pour l'instant, Dabba n'utilise qu'un seul contenant.
+faire un **GET** (authentifié) sur _/api/containers_
+return
+```JSON
+[
+  {
+    "id": 1,
+    "name": "dabba classique",
+    "price": 4
+  }
+]
+```
 
 ## Faire un échange, un retour ou un retrait
 faire un **POST** (authentifié) sur _/api/trades_
@@ -83,8 +97,27 @@ avec
     "code_from_qr": "string"
     }
 ```
-- _type_ peut être : "DEPOSIT" ou "WITHDRAW". (NB:  un échange correspond au dépôt et au retrait d'une même quantité = 2 items.)
+- _type_ peut être : "DEPOSIT" ou "WITHDRAW". (NB:  un échange correspond à un dépôt et un retrait d'une même quantité = 2 items.)
 - _code_from_qr_ correspond à un code restaurant unique et secret qu'il faudra connaitre (probablement via appel API spécifique avec un user dédié, à définir)
+
+exemple d'un échange de n contenant : 
+```JSON
+{
+  "items": [
+    {
+      "type": "DEPOSIT",
+      "container_id": 1,
+      "quantity": n
+    },
+    {
+      "type": "WITHDRAW",
+      "container_id": 1,
+      "quantity": n
+    }
+  ],
+  "code_from_qr": "string"
+}
+```
 
 Ce POST retournera une **erreur** si l'opération est impossible (manque de stock, manque de cagnotte, etc...)
 
