@@ -72,7 +72,6 @@ faire un **GET** (authentifié) sur _/api/users/current_
 NB: pour l'instant, Dabba n'utilise qu'un seul contenant.
 
 faire un **GET** (authentifié) sur _/api/containers_
-return
 ```JSON
 [
   {
